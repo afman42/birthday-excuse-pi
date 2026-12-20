@@ -13,11 +13,18 @@ ENTRY_TEXT = (
 )
 
 
-def main() -> None:
+def write_entry() -> str:
+    """Write ENTRY_TEXT to entry.txt and return the path that was written."""
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(output_dir, exist_ok=True)
-    with open(os.path.join(output_dir, "entry.txt"), "w", encoding="utf-8") as handle:
+    path = os.path.join(output_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8") as handle:
         handle.write(ENTRY_TEXT)
+    return path
+
+
+def main() -> None:
+    write_entry()
 
 
 if __name__ == "__main__":
